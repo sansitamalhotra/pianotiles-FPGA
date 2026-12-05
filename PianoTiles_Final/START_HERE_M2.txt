@@ -1,0 +1,13 @@
+NEON KEYS / ECE241 MILESTONE 2
+Open vga_demo.qpf directly in Quartus. Top-level entity: neon_keys.
+Compile, then program output_files/vga_demo.sof (or vga_demo.sof if no output folder).
+Connect VGA, PS/2 keyboard and powered speakers to green LINE OUT. SW0=0 enables sound.
+Press and release KEY0 to reset, then KEY1 or Enter to start. A/S/D/F hit tiles; HEX shows hexadecimal score.
+
+Course VGA adapter and audio IP are unmodified. Original M1 sources remain in the project.
+The PS/2 decoder is extended with an Enter output. Timer reconstructed from M1 report.
+Game logic, renderer and hit-sound integration are AI-assisted; review and cite per course policy.
+Both screens use original artwork stored at 320x240, displayed at 640x480 by course VGA adapter.
+Four slots, pseudorandom lanes/speeds, sound only on successful hits (square-wave notes, not a recorded song).
+Course audio demo sources in course_audio_reference are reference only, not compiled.
+No Quartus or physical FPGA testing performed here. Original M1 testbenches test M1 modules only.

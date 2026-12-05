@@ -1,0 +1,19 @@
+PIANO TILES - FINAL POLISH
+
+Open vga_demo.qpf in Quartus Prime Lite, with top-level neon_keys.
+Compile and program output_files/vga_demo.sof using USB-Blaster.
+Connect VGA, PS/2 keyboard and powered speakers to LINE OUT. SW0=0 enables audio.
+KEY0 resets the whole game including the session high score.
+A selects Mellow (easy); S selects Energetic (hard). Enter or KEY1 starts.
+A/S/D/F hit tiles in their corresponding lanes in the valid hit window.
+Correct hit: +1 and musical tone. Wrong/early lane key: -1 (floor 0) and error buzz.
+Miss: game over; all 32 notes hit: song complete. Enter/KEY1 returns to menu.
+HEX1:HEX0 shows current/final score; HEX3:HEX2 shows best finished round score.
+The result screens also display both scores dynamically. Best score is across both tracks and lasts until reset/power off.
+Start, correct hit, error, game over and song completion all have different tones.
+No countdown or flashing hit effects. Movement timer remains 50 ms, 8 original-coordinate pixels per step.
+The two original ROM patterns are not transcriptions of commercial songs. Menu labels are difficulty levels rather than BPM values.
+
+IMPORTANT: New changes are source-reviewed, not compiled with Quartus or tested on a board in this environment.
+For a patch, copy all four Verilog files and the MIF files together, preserving folder names. Do not mix renderer versions.
+Test benches: testbenches/tb_song_game.v (with song_game.v, tile_timer.v) and testbenches/tb_hit_sound.v (with hit_sound.v). Run from the project root so songs/*.mem resolve.
